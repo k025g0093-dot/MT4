@@ -158,3 +158,9 @@ Quaternion DirectionToDirectuin(const Vector3& from, const Vector3& to) {
 	}
 	return Normalize(rotation);
 }
+
+Quaternion Slerp(const Quaternion& p0, const Quaternion& p1, float t) {
+
+	float dot;
+
+}

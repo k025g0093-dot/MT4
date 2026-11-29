@@ -14,49 +14,26 @@
     <Filter Include="KamataEngine\Adapter">
       <UniqueIdentifier>{c6468eb4-788b-4a83-b207-a5f4804e56c5}</UniqueIdentifier>
     </Filter>
-    <Filter Include="各種ファイル">
-      <UniqueIdentifier>{b488548a-bc06-4899-a917-7705623891b2}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Quaternion">
-      <UniqueIdentifier>{9f51a08e-6585-4a92-87dc-eee3e6ee8c57}</UniqueIdentifier>
+    <Filter Include="GameScene">
+      <UniqueIdentifier>{52e5c226-06e1-4c82-ad88-28e6b3c0bef8}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="main.cpp" />
     <ClCompile Include="C:\KamataEngine\Adapter\Novice.cpp">
       <Filter>KamataEngine\Adapter</Filter>
     </ClCompile>
-    <ClCompile Include="Collision.cpp">
-      <Filter>各種ファイル</Filter>
+    <ClCompile Include="IScene.cpp">
+      <Filter>GameScene</Filter>
     </ClCompile>
-    <ClCompile Include="DarwBox.cpp">
-      <Filter>各種ファイル</Filter>
+    <ClCompile Include="GameManager.cpp">
+      <Filter>GameScene</Filter>
     </ClCompile>
-    <ClCompile Include="Grid.cpp">
-      <Filter>各種ファイル</Filter>
+    <ClCompile Include="GameScene.cpp">
+      <Filter>GameScene</Filter>
     </ClCompile>
-    <ClCompile Include="Lerp.cpp">
-      <Filter>各種ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="OBB.cpp">
-      <Filter>各種ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="plane.cpp">
-      <Filter>各種ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Segment.cpp">
-      <Filter>各種ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Sphere.cpp">
-      <Filter>各種ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Triangle.cpp">
-      <Filter>各種ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Vector.cpp">
-      <Filter>各種ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="main.cpp">
-      <Filter>KamataEngine</Filter>
+    <ClCompile Include="TitleSccene.cpp">
+      <Filter>GameScene</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -141,41 +118,17 @@
     <ClInclude Include="C:\KamataEngine\DirectXGame\2d\ImGuiManager.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="Capsule.h">
-      <Filter>各種ファイル</Filter>
+    <ClInclude Include="IScene.h">
+      <Filter>GameScene</Filter>
     </ClInclude>
-    <ClInclude Include="Collision.h">
-      <Filter>各種ファイル</Filter>
+    <ClInclude Include="GameManager.h">
+      <Filter>GameScene</Filter>
     </ClInclude>
-    <ClInclude Include="DarwBox.h">
-      <Filter>各種ファイル</Filter>
+    <ClInclude Include="GameScene.h">
+      <Filter>GameScene</Filter>
     </ClInclude>
-    <ClInclude Include="Grid.h">
-      <Filter>各種ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="Lerp.h">
-      <Filter>各種ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="OBB.h">
-      <Filter>各種ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="plane.h">
-      <Filter>各種ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="Segment.h">
-      <Filter>各種ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="Sphere.h">
-      <Filter>各種ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="Triangle.h">
-      <Filter>各種ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="Vector.h">
-      <Filter>各種ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="Quaternion.h">
-      <Filter>Quaternion</Filter>
+    <ClInclude Include="TitleScene.h">
+      <Filter>GameScene</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
