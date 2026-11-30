@@ -1,5 +1,11 @@
 #include <Novice.h>
 
+#include "GameManager.h"
+
+enum class Scene { kUnknown = 0, kTitle, kGame, kGameClear, kGameOver };
+
+Scene scene = Scene::kTitle;
+
 const char kWindowTitle[] = "学籍番号";
 
 // Windowsアプリでのエントリーポイント(main関数)
@@ -7,6 +13,10 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 
 	// ライブラリの初期化
 	Novice::Initialize(kWindowTitle, 1280, 720);
+
+	// シーンマネージャー
+	GameManager gameManager;
+	gameManager.Initialize();
 
 	// キー入力結果を受け取る箱
 	char keys[256] = {0};
@@ -25,9 +35,14 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		/// ↓更新処理ここから
 		///
 
+		gameManager.ChangeScene();
+		gameManager.UpdateScene();
+
 		///
 		/// ↑更新処理ここまで
 		///
+
+		gameManager.DrawScene();
 
 		///
 		/// ↓描画処理ここから
