@@ -11,8 +11,7 @@ void Clear::Update() {
 
 	mFade->Update();
 
-	switch (mPhese)
-	{
+	switch (mPhese) {
 	case Phese::kFadeIn:
 
 		if (mFade->IsFinished()) {
@@ -38,9 +37,6 @@ void Clear::Update() {
 	default:
 		break;
 	}
-
 };
 
-void Clear::Draw() {
-	mFade->Draw();
-}
+void Clear::Draw() { mFade->Draw(); }

@@ -6,19 +6,16 @@ class Fade;
 class Clear : public IScene {
 
 public:
+	void Initialize() override;
+	void Update() override;
+	void Draw() override;
 
-	void Initialize()override;
-	void Update()override;
-	void Draw()override;
-
-	bool IsFinished()const { return isFinished; }
-
+	bool IsFinished() const { return isFinished; }
 
 private:
-	//ゲームの状態
+	// ゲームの状態
 	bool isFinished = false;
 	Fade* mFade = nullptr;
 	Phese mPhese = Phese::kFadeIn;
 	int texture = -1;
-
 };

@@ -19,6 +19,8 @@ void Enemy::Update() {
 }
 
 void Enemy::Draw() {
-	if (!enemy.isActive) {return;}
+	if (!enemy.isActive) {
+		return;
+	}
 	Novice::DrawEllipse((int)enemy.pos.x, (int)enemy.pos.y, (int)enemy.radius, (int)enemy.radius, 0.0f, 0xFFFFFFFF, kFillModeSolid);
 }

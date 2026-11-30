@@ -1,10 +1,8 @@
 #pragma once
 #include "Actor.h"
-class Bullet : public Actor 
-{
+class Bullet : public Actor {
 
 public:
-
 	void Initialize();
 
 	void Update();
@@ -15,7 +13,7 @@ public:
 	float GetRadius() { return bullet.radius; }
 	Vector2 GetPos() { return bullet.pos; }
 
-	void SetIsFier(bool fier) {  isFaier=fier;}
+	void SetIsFier(bool fier) { isFaier = fier; }
 
 	void SetPos(Vector2 pos) { bullet.pos = pos; }
 

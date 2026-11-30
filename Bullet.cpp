@@ -13,20 +13,11 @@ void Bullet::Update() {
 	}
 	if (isActive) {
 		bullet.pos.y -= bullet.speed;
-		if (bullet.pos.y <0 -bullet.radius) {
+		if (bullet.pos.y < 0 - bullet.radius) {
 			isActive = false;
 			isFaier = false;
 		}
 	}
 }
 
-void Bullet::Draw() {
-	Novice::DrawEllipse(
-		(int)bullet.pos.x, 
-		(int)bullet.pos.y, 
-		(int)bullet.radius,
-		(int)bullet.radius,
-		0.0f, 0xFFFFFFFF,
-		kFillModeSolid
-	); 
-}
+void Bullet::Draw() { Novice::DrawEllipse((int)bullet.pos.x, (int)bullet.pos.y, (int)bullet.radius, (int)bullet.radius, 0.0f, 0xFFFFFFFF, kFillModeSolid); }
