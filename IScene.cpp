@@ -4,4 +4,4 @@ int IScene::sceneNo = TITLE;
 
 IScene::~IScene() {}
 
-int IScene::GetScene() { return sceneNo; }
+int IScene::GetSecene() { return sceneNo; }
