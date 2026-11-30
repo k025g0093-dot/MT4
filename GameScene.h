@@ -3,6 +3,7 @@
 
 class Player;
 class Enemy;
+class Fade;
 
 class GameScene :public IScene
 {
@@ -20,6 +21,8 @@ private:
 
 	//ゲームの状態
 	bool isFinished = false;
+	Fade* mFade = nullptr;
+	Phese mPhese = Phese::kFadeIn;
 
 	Player* player;
 	Enemy* enemy;

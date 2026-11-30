@@ -1,11 +1,11 @@
 #include "GameManager.h"
 
-#include "TitleScene.h"
+#include "Clear.h"
 #include "GameScene.h"
+#include "TitleScene.h"
 
 // 初期化
 void GameManager::Initialize() {
-
 
 	scene = Scene::kTitle;
 
@@ -31,15 +31,27 @@ void GameManager::ChangeScene() {
 	case Scene::kGame:
 		if (gameScene->IsFinished()) {
 
-			scene = Scene::kTitle;
+			scene = Scene::kGameClear;
 
 			delete gameScene;
 			gameScene = nullptr;
 
+			clear = new Clear();
+			clear->Initialize();
+		}
+		break;
+
+	case Scene::kGameClear:
+		if (clear->IsFinished()) {
+
+			scene = Scene::kTitle;
+
+			delete clear;
+			clear = nullptr;
+
 			title = new TitleScene();
 			title->Initialize();
 		}
-
 		break;
 	default:
 		break;
@@ -50,15 +62,15 @@ void GameManager::ChangeScene() {
 void GameManager::UpdateScene() {
 	switch (scene) {
 	case Scene::kTitle:
-
 		title->Update();
-
 		break;
 	case Scene::kGame:
-
 		gameScene->Update();
-
 		break;
+	case Scene::kGameClear:
+		clear->Update();
+		break;
+
 	default:
 		break;
 	}
@@ -75,6 +87,11 @@ void GameManager::DrawScene() {
 
 		gameScene->Draw();
 		break;
+
+	case Scene::kGameClear:
+		clear->Draw();
+		break;
+
 	default:
 		break;
 	}
@@ -87,4 +104,7 @@ GameManager::~GameManager() {
 
 	delete gameScene;
 	gameScene = nullptr;
+
+	delete clear;
+	clear = nullptr;
 }

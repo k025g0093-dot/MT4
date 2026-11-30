@@ -5,6 +5,7 @@
 
 class TitleScene;
 class GameScene;
+class Clear;
 
 class GameManager {
 
@@ -30,6 +31,7 @@ public:
 private:
 	TitleScene* title = nullptr;
 	GameScene* gameScene = nullptr;
+	Clear* clear = nullptr;
 
 	Scene scene = Scene::kTitle;
 

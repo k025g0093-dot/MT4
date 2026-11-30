@@ -1,8 +1,10 @@
 #include "GameScene.h"
 #include "Enemy.h"
+#include "Fade.h"
 #include "Player.h"
 #include <Novice.h>
 #include <cmath>
+
 void GameScene::Initialize() {
 
 	player = new Player;
@@ -10,9 +12,51 @@ void GameScene::Initialize() {
 
 	enemy = new Enemy;
 	enemy->Initialize();
+
+	mFade = new Fade();
+	mFade->Initialize();
+	mFade->Start(Fade::Status::FadeIn, 1.0f);
 };
 void GameScene::Update() {
 
+	mFade->Update();
+
+	switch (mPhese) {
+	case Phese::kFadeIn:
+
+		if (mFade->IsFinished()) {
+			mPhese = Phese::kMain;
+		}
+
+		break;
+	case Phese::kMain:
+		Run();
+
+		if (!enemy->IsActive()) {
+			mFade->Start(Fade::Status::FadeOut, 1.0f);
+			mPhese = Phese::kFadeOut;
+		}
+
+		break;
+	case Phese::kFadeOut:
+
+		if (mFade->IsFinished()) {
+			isFinished = true;
+		}
+
+		break;
+	default:
+		break;
+	}
+};
+
+void GameScene::Draw() {
+
+	player->Draw();
+	enemy->Draw();
+}
+
+void GameScene::Run() {
 	player->Update();
 	enemy->Update();
 
@@ -26,16 +70,8 @@ void GameScene::Update() {
 		float distance = sqrtf(radiusX * radiusX + radiusY * radiusY);
 
 		if (distance <= widht) {
-			
+
 			enemy->SetIsAlive(false);
-			
 		}
-
 	}
-};
-
-void GameScene::Draw() {
-
-	player->Draw();
-	enemy->Draw();
 }
