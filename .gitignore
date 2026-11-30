@@ -346,3 +346,9 @@ MigrationBackup/
 EngineShaders/
 NoviceResources/
 imgui.ini
+/Bullet.cpp
+/Bullet.h
+/Clear.cpp
+/Clear.h
+/Enemy.cpp
+/Enemy.h
