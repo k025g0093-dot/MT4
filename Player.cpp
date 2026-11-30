@@ -1,16 +1,18 @@
 #include "Player.h"
-#include<Novice.h>
+#include <Novice.h>
 void Player::Initialize() {
-	player.pos = { 100,100 };
+	player.pos = {400, 400};
 	player.radius = 20;
 	player.speed = 10;
+
+	bullet = new Bullet();
+	bullet->Initialize();
 }
 
 void Player::Update() {
 
-
 	if (Novice::CheckHitKey(DIK_W)) {
-		if(player.pos.y <0+player.radius){
+		if (player.pos.y < 0 + player.radius) {
 			return;
 		}
 		player.pos.y -= player.speed;
@@ -34,18 +36,18 @@ void Player::Update() {
 		player.pos.x += player.speed;
 	}
 
+	if (!bullet->GetFier()) {
+		if (Novice::CheckHitKey(DIK_SPACE)) {
+			bullet->SetIsFier(true);
+			bullet->SetPos(player.pos);
+		}
+	}
+	bullet->Update();
 }
 
 void Player::Draw() {
 
-	Novice::DrawEllipse(
-		(int)player.pos.x,
-		(int)player.pos.y,
-		(int)player.radius,
-		(int)player.radius,
-		0.0f,
-		0xFFFFFFFF,
-		kFillModeSolid
-	);
+	Novice::DrawEllipse((int)player.pos.x, (int)player.pos.y, (int)player.radius, (int)player.radius, 0.0f, 0xFFFFFFFF, kFillModeSolid);
 
+	bullet->Draw();
 }

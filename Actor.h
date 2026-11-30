@@ -14,5 +14,6 @@ protected:
 		float radius;
 		int hp;
 		int speed;
+		bool isActive;
 	};
 };

@@ -2,6 +2,7 @@
 #include "IScene.h"
 
 class Player;
+class Enemy;
 
 class GameScene :public IScene
 {
@@ -21,5 +22,5 @@ private:
 	bool isFinished = false;
 
 	Player* player;
-
+	Enemy* enemy;
 };
