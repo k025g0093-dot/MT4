@@ -12,12 +12,14 @@
 
 const char kWindowTitle[] = "LE2B_29_ヤマトユウヤ_タイトル";
 
-Vector2 Bezier(const Vector2& p0, const Vector2& p1, const Vector2& p2, float t) {
+/*台の形*/
+float f(float x) { return 0.125f * x * x * x + 0.25f * x * x; }
+/*導関数*/
+float fPraime(float x) { return 0.375f * x * x + 0.5f*x; }
 
-	Vector2 result{};
-	result.x = ((1 - t) * (1 - t)) * p0.x + 2 * t * (1 - t) * p1.x + (t * t) * p2.x;
-	result.y = ((1 - t) * (1 - t)) * p0.y + 2 * t * (1 - t) * p1.y + (t * t) * p2.y;
-	return result;
+Vector2 Normalized(const Vector2& v) {
+	float length = std::sqrtf(v.x * v.x + v.y * v.y);
+	return {v.x / length, v.y / length};
 }
 
 Vector2 BezierDerivative(const Vector2& p0, const Vector2& p1, const Vector2& p2, float t) {
@@ -60,15 +62,35 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		///
 		/// ↓更新処理ここから
 		///
-		Vector2 c = Bezier(p0, p1, p2, t);
-		Vector2 derivative =NormalizeToVector2 (BezierDerivative(p0, p1, p2, t).x,BezierDerivative(p0, p1, p2, t).y);
 
-		ImGui::Begin("Bezier");
-		ImGui::SliderFloat("t", &t,0,1);
-		ImGui::SliderFloat("p1:x", &p1.x,400,800);
-		ImGui::SliderFloat("p1:y", &p1.y,20,570);
-		ImGui::Text("t:%.2f,%.2f", c.x,c.y);
-		ImGui::Text("t':%.2f,%.2f", derivative.x, derivative.y);
+		Vector2 position{x, f(x)};
+		float slope = fPraime(x);
+		Vector2 forward = NormalizeToVector2(1.0f, slope);
+
+		forward = Normalized({1.0f, slope});
+		back.world.x = position.x - forward.x * kBodyHalfLenght.x;
+		back.world.y = position.y - forward.y * kBodyHalfLenght.y;
+
+		front.world.x = position.x + forward.x * kBodyHalfLenght.x;
+		front.world.y = position.y + forward.y * kBodyHalfLenght.y;
+
+		if (keys[DIK_A]) {
+			x -= 0.0167f;
+			if (x < 0.0f) {
+				x = 0.0f;
+			}
+		}
+		if (keys[DIK_D]) {
+			x += 0.0167f;
+			if (x > 2.0f) {
+				x = 2.0f;
+			}
+		}
+
+		ImGui::Begin("jump Ramp");
+		ImGui::SliderFloat("x", &x, 0.0f, 2.0f, "%.3f");
+		ImGui::Text("f'(x) : %.3f", slope);
+		ImGui::Text("forward : (%.3f, %.3f)", forward.x, forward.y);
 		ImGui::End();
 
 
